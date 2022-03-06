@@ -38,8 +38,7 @@ public class PlayerController : MonoBehaviour
             playerRb2d.velocity = Vector2.zero;
             playerRb2d.AddForce(transform.up * flapForce);
             canFlap = false;
-        }       
-        
+        }        
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
@@ -47,6 +46,7 @@ public class PlayerController : MonoBehaviour
         isDead = true;
         canFlap = false;
         GameManager.instance.PlayerDied();
+        playerRb2d.velocity = Vector2.zero;
     }
 
     private void HandleAnimations ()
